@@ -22,15 +22,15 @@ $aMenuLinks = Array(
 		""
 	),
 	Array(
-		"Контакты",
-		"/contact/",
+		"О компании",
+		"/about/",
 		Array(),
 		Array(),
 		""
 	),
 	Array(
-		"О компании",
-		"/about/",
+		"Контакты",
+		"/contact/",
 		Array(),
 		Array(),
 		""
