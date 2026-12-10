@@ -45,3 +45,6 @@ google*
 mailru-*
 cmsmagazine*
 bitrix/OLD_MOSKVA_license_key.php
+
+# generated price list (rebuilt by prays/generate_price.php)
+prays/price_metall.xlsx

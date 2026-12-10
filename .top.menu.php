@@ -8,8 +8,8 @@ $aMenuLinks = Array(
 		""
 	),
 	Array(
-		"Прайс-лист",
-		"/prays/price_metall.xls",
+		"Прайс-лист<small class='mi-head-menu_note'>настроить крон на проде</small>",
+		"/prays/price_metall.xlsx",
 		Array(),
 		Array(),
 		""

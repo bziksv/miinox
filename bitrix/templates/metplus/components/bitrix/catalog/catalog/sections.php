@@ -82,7 +82,7 @@ $promoItems = array(
 					</ul>
 				</div>
 
-				<a class="catalog-index__price" href="/prays/price_metall.xls">
+				<a class="catalog-index__price" href="/prays/price_metall.xlsx">
 					<span class="catalog-index__price-bg" aria-hidden="true">
 						<img src="<?=SITE_TEMPLATE_PATH?>/img/static/price-list_img.jpg" alt="" loading="lazy">
 					</span>

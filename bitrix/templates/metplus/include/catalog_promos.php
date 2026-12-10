@@ -20,7 +20,7 @@ $tpl = SITE_TEMPLATE_PATH;
 		</article>
 		<article class="catalog-promo-card">
 			<div class="catalog-promo_heading">Акция дня</div>
-			<a class="catalog-promo" href="/prays/price_metall.xls">
+			<a class="catalog-promo" href="/prays/price_metall.xlsx">
 				<img class="catalog-promo_img" src="<?=$tpl?>/img/static/catalog-promo-sheets.jpg" alt="">
 				<span class="catalog-promo_body">
 					<span class="catalog-promo_title">Опт на лист и&nbsp;сортовой прокат</span>

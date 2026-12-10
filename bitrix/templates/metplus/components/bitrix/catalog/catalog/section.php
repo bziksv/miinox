@@ -152,7 +152,7 @@ if (!empty($arCurSection['ID'])) {
                             <div class="mi-price-list_box">
                                 <div class="mi-price-list_box-content">
                                     <img alt="alt" src="<?=SITE_TEMPLATE_PATH?>/img/static/price-list_img.jpg">
-                                    <a href="/prays/price_metall.xls" class="mi-download-price_btn mi-main-btn"><span class="glipf-download"></span>Скачать прайс</a>
+                                    <a href="/prays/price_metall.xlsx" class="mi-download-price_btn mi-main-btn"><span class="glipf-download"></span>Скачать прайс</a>
                                 </div>
                             </div>
                         </div>

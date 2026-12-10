@@ -1215,6 +1215,25 @@ h3,
   background: #184c61;
 }
 
+.mi-head-menu_item > a {
+  position: relative;
+}
+
+/* .mi-head-menu_text is skewed (45deg); the note sits under the label and is counter-skewed to read upright. */
+.mi-head-menu_note {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%) skewX(-45deg);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
 .mi-fixed-panel_catalog-btn {
   display: block;
   background: #206380;

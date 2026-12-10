@@ -99,6 +99,6 @@ $promoItems = array(
             </li>
             <? endforeach; ?>
         </ul>
-		<a href="/prays/price_metall.xls" class="mi-download-price_btn mi-main-btn"><span class="glipf-download"></span>Скачать прайс</a>
+		<a href="/prays/price_metall.xlsx" class="mi-download-price_btn mi-main-btn"><span class="glipf-download"></span>Скачать прайс</a>
     </div>
 </div>
