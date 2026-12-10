@@ -56,11 +56,33 @@ jQuery(document).ready(function($) {
       setUiHeaderHeightVar();
     }
   });
+  function applyCity($item) {
+    $('.mi-select-city_field').text($.trim($item.text()));
+    var phone = $item.data('phone');
+    var tel = $item.data('tel');
+    if (phone && tel) {
+      $('.mi-head_phone-number').attr('href', 'tel:' + tel).text(phone);
+    }
+  }
+
   $('.mi-modal-city_list-unstyled li').on('click', function() {
-    var text = $(this).text();
-    $('.mi-select-city_field').text(text);
+    applyCity($(this));
+    try {
+      localStorage.setItem('miCity', $.trim($(this).text()));
+    } catch (e) {}
     $('#citySelect').modal('hide');
   });
+
+  (function restoreCity() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem('miCity');
+    } catch (e) {}
+    if (!saved) return;
+    $('.mi-modal-city_list-unstyled li').each(function() {
+      if ($.trim($(this).text()) === saved) applyCity($(this));
+    });
+  })();
   (function initTextSectionParallax() {
     var section = document.querySelector('.mi-text-section');
     if (!section) return;

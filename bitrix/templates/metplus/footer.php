@@ -16,8 +16,8 @@
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:info@miinox.ru" class="mi-footer-mail">
-                                <span class="glipf-email" aria-hidden="true"></span>info@miinox.ru
+                            <a href="mailto:zakaz@miinox.ru" class="mi-footer-mail">
+                                <span class="glipf-email" aria-hidden="true"></span>zakaz@miinox.ru
                             </a>
                         </li>
                         <li class="footer-hours">
@@ -113,12 +113,10 @@
             <button aria-label="Close" class="close mi-uhified_close-btn" data-dismiss="modal" type="button"></button>
             <div class="row">
                 <ul class="mi-modal-city_list-unstyled col-sm-6">
-                    <li>Москва</li>
-                    <li>Воронеж</li>
+                    <li data-phone="+7 (495) 114-01-02" data-tel="+74951140102">Москва</li>
                 </ul>
                 <ul class="mi-modal-city_list-unstyled col-sm-6">
-                    <li>Старый Оскол</li>
-                    <li>Лиски</li>
+                    <li data-phone="+7 (473) 247-55-55" data-tel="+74732475555">Воронеж</li>
                 </ul>
             </div>
         </div>
@@ -174,7 +172,7 @@
 <script src="<?=SITE_TEMPLATE_PATH?>/libs/jquery.sticky-kit.min.js"></script>
 <script src="<?=SITE_TEMPLATE_PATH?>/libs/jquery.cookie.js"></script>
 <script src="<?=SITE_TEMPLATE_PATH?>/libs/jquery-ui/jquery-ui.js"></script>
-<script src="<?=SITE_TEMPLATE_PATH?>/js/main.js?v=mi-burger"></script>
+<script src="<?=SITE_TEMPLATE_PATH?>/js/main.js?v=mi-city"></script>
 
 </body>
 </html>
