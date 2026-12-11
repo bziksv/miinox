@@ -59,7 +59,7 @@ $arSectionDeleteParams = array("CONFIRM" => GetMessage('CT_BCSL_ELEMENT_DELETE_C
                                 </ul>
                                 <div class="row">
                                     <? foreach ($arItem['PROPERTIES']['MANAGER']['~VALUE'] as $m => $man):?>
-                                    <div class="col-md-4 col-sm-6">
+                                    <div class="col-md-6 col-sm-6">
                                         <div class="mi-contact-section_subtitle"><?=$arItem['PROPERTIES']['MANAGER']['DESCRIPTION'][$m]?></div>
                                         <ul class="mi-contact-section_list">
                                             <?=$man;?>
