@@ -12,12 +12,34 @@ if (PHP_SAPI !== 'cli') {
 	die();
 }
 
+$_SERVER['DOCUMENT_ROOT'] = realpath(__DIR__ . '/..');
+
+// FastPanel: /var/www/<user>/data/logs/; locally: prays/generate_price.log
+$priceLogCandidates = array(
+	dirname(dirname($_SERVER['DOCUMENT_ROOT'])) . '/logs/price_generate.log',
+	__DIR__ . '/generate_price.log',
+);
+$priceLogPath = $priceLogCandidates[1];
+foreach ($priceLogCandidates as $candidate) {
+	$dir = dirname($candidate);
+	if (is_dir($dir) && is_writable($dir)) {
+		$priceLogPath = $candidate;
+		break;
+	}
+}
+// Truncate on every run so the log stays short (FastPanel also redirects stdout to /dev/null).
+@file_put_contents($priceLogPath, '');
+$priceLog = static function ($message) use ($priceLogPath) {
+	$line = '[' . date('Y-m-d H:i:s') . '] ' . rtrim((string)$message) . "\n";
+	@file_put_contents($priceLogPath, $line, FILE_APPEND | LOCK_EX);
+	fwrite(STDOUT, $line);
+};
+
 if (!class_exists('ZipArchive')) {
-	fwrite(STDERR, "PHP zip extension (ZipArchive) is required\n");
+	$priceLog('ERROR: PHP zip extension (ZipArchive) is required');
 	exit(1);
 }
 
-$_SERVER['DOCUMENT_ROOT'] = realpath(__DIR__ . '/..');
 define('NO_KEEP_STATISTIC', true);
 define('NOT_CHECK_PERMISSIONS', true);
 define('BX_NO_ACCELERATOR_RESET', true);
@@ -25,7 +47,7 @@ define('BX_NO_ACCELERATOR_RESET', true);
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 if (!CModule::IncludeModule('iblock') || !CModule::IncludeModule('catalog')) {
-	fwrite(STDERR, "Bitrix iblock/catalog modules are not available\n");
+	$priceLog('ERROR: Bitrix iblock/catalog modules are not available');
 	exit(1);
 }
 
@@ -409,7 +431,7 @@ $workbookRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 $zip = new ZipArchive();
 if ($zip->open($tmpPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-	fwrite(STDERR, "Failed to create {$tmpPath}\n");
+	$priceLog("ERROR: Failed to create {$tmpPath}");
 	exit(1);
 }
 $zip->addFromString('[Content_Types].xml', $contentTypesXml);
@@ -421,8 +443,8 @@ $zip->addFromString('xl/worksheets/sheet1.xml', $sheetXml);
 $zip->close();
 
 if (!@rename($tmpPath, $outputPath)) {
-	fwrite(STDERR, "Failed to move {$tmpPath} to {$outputPath}\n");
+	$priceLog("ERROR: Failed to move {$tmpPath} to {$outputPath}");
 	exit(1);
 }
 
-echo "OK: {$outputPath} ({$totalProducts} products, " . filesize($outputPath) . " bytes)\n";
+$priceLog("OK: {$outputPath} ({$totalProducts} products, " . filesize($outputPath) . " bytes)");
