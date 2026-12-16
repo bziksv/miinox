@@ -78,61 +78,52 @@
 
 ### Правило работы
 
-> **Сейчас работаем только локально** (`http://localhost:8091/`).  
-> Если сказано «выкатить» / «задеплоить» — это означает **dev** (`dev.miinox.ru`), не prod.  
-> **Prod** (`miinox.ru`) — только по явной отдельной просьбе.
+> Разработка — локально (`http://localhost:8091/`).  
+> Выкат — через **git** (commit → push → pull на сервере).
 
-| Окружение | Домен | Роль сейчас |
-|-----------|-------|-------------|
-| **Local** | localhost:8091 | Основная разработка |
-| **Dev** (выкат) | dev.miinox.ru | Проверка на сервере |
-| **Prod** | miinox.ru | Не трогаем без явного указания |
+| Окружение | Домен | Путь | Владелец | Git |
+|-----------|-------|------|----------|-----|
+| **Local** | localhost:8091 | этот репозиторий | — | да |
+| **Dev** | dev.miinox.ru | `/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru` | `dev_miinox_r_usr` | `main` ↔ origin |
+| **Prod** | miinox.ru | `/var/www/miinox_ru_usr/data/www/miinox.ru` | `miinox_ru_usr` | `main` ↔ origin |
 
-| Окружение | Домен | Путь на сервере | IP |
-|-----------|-------|-----------------|-----|
-| **Prod** | miinox.ru | `/var/www/miinox_ru_usr/data/www/miinox.ru` | 155.212.171.103 |
-| **Dev** (выкат) | dev.miinox.ru | `/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru` | 155.212.171.103 |
+IP сервера: `155.212.171.103` (SSH alias `kosmamed` / `miinox`).
 
-**Владельцы файлов на сервере:**
+### Команды выката
 
-| Среда | User:Group |
-|-------|------------|
-| **Prod** | `miinox_ru_usr:miinox_ru_usr` |
-| **Dev** | `dev_miinox_r_usr:dev_miinox_r_usr` |
+| Фраза | Куда |
+|-------|------|
+| «выкатывай в гит с гита на **dev**» | commit → push → `git pull` на **dev** |
+| «выкатывай в гит с гита на **дев и прод**» | то же + `git pull` на **prod** |
+| «выкатить» без уточнения | только **dev** |
 
-**Workflow:** локально → dev (по команде «выкатить») → prod (только если явно попросили).
+После pull на каждой среде:
+
+```bash
+# DEV
+SITE=/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru
+cd "$SITE" && git pull --ff-only origin main
+rm -rf "$SITE/bitrix/cache/"* "$SITE/bitrix/managed_cache/"* "$SITE/bitrix/stack_cache/"*
+chown -R dev_miinox_r_usr:dev_miinox_r_usr "$SITE"
+find "$SITE" -user root -not -path '*/.git/*' -exec chown dev_miinox_r_usr:dev_miinox_r_usr {} +
+
+# PROD
+SITE=/var/www/miinox_ru_usr/data/www/miinox.ru
+cd "$SITE" && git pull --ff-only origin main
+rm -rf "$SITE/bitrix/cache/"* "$SITE/bitrix/managed_cache/"* "$SITE/bitrix/stack_cache/"*
+chown -R miinox_ru_usr:miinox_ru_usr "$SITE"
+find "$SITE" -user root -not -path '*/.git/*' -exec chown miinox_ru_usr:miinox_ru_usr {} +
+```
+
+Не в git (остаются на сервере): `.settings.php`, `dbconn.php`, `license_key.php`, `upload/`, `prays/price_metall.xlsx`.
+
+Dev и prod сейчас смотрят в **одну БД** `miinox_ru` — учитывать при миграциях.
 
 ### SSH-доступ
 
 ```bash
 ssh root@155.212.171.103
-```
-
-Рекомендуемая запись в `~/.ssh/config`:
-
-```
-Host miinox
-    HostName 155.212.171.103
-    User root
-    IdentityFile ~/.ssh/id_ed25519
-    IdentitiesOnly yes
-```
-
-### Деплой на dev
-
-«Выкатить» = залить на **dev.miinox.ru**:
-
-```bash
-# Пример: шаблон
-scp bitrix/templates/metplus/header.php \
-    root@155.212.171.103:/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru/bitrix/templates/metplus/
-
-# Очистка кеша Битрикс + права
-ssh root@155.212.171.103 '
-  SITE=/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru
-  rm -rf "$SITE/bitrix/cache/"*
-  chown -R dev_miinox_r_usr:dev_miinox_r_usr "$SITE/bitrix/cache" "$SITE/bitrix/managed_cache"
-'
+# или alias kosmamed / miinox
 ```
 
 После любых действий от root — выставить владельца сайта (см. `.cursor/rules/server-permissions.mdc`).

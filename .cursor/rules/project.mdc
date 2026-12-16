@@ -10,20 +10,31 @@ alwaysApply: true
 ## Правило работы
 
 - **Разработка:** только локально (`http://localhost:8091/`)
-- **«Выкатить» / «задеплоить»** = **dev.miinox.ru**, не prod
-- **Prod** (`miinox.ru`) — только по явной отдельной просьбе
+- На сервере оба сайта — **git-репозитории** на ветке `main` (remote `origin` = GitHub)
+
+### Команды выката (язык пользователя)
+
+| Фраза | Действие |
+|-------|----------|
+| **«выкатывай в гит с гита на dev»** (или «на дев») | 1) закоммитить локальные правки → 2) `git push origin main` → 3) на **dev** `git pull --ff-only` → сброс кеша → `chown` |
+| **«выкатывай в гит с гита на дев и прод»** (или «на dev и prod») | то же + то же на **prod** |
+| просто «выкатить» / «задеплоить» без уточнения | только **dev** |
+
+- **Prod** без явного «и прод» / «на prod» / пути prod — **не трогать**
 
 ## Сервер (155.212.171.103)
 
-- **Dev (выкат):** dev.miinox.ru → `/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru`
-- **Prod:** miinox.ru → `/var/www/miinox_ru_usr/data/www/miinox.ru`
-- Workflow: локально → dev → prod (только если явно попросили)
-- **Права:** никогда не оставлять `root:root` — владелец сайта (`dev_miinox_r_usr` на dev, `miinox_ru_usr` на prod). См. `server-permissions.mdc`
+- **Dev:** dev.miinox.ru → `/var/www/dev_miinox_r_usr/data/www/dev.miinox.ru` → владелец `dev_miinox_r_usr`
+- **Prod:** miinox.ru → `/var/www/miinox_ru_usr/data/www/miinox.ru` → владелец `miinox_ru_usr`
+- Workflow: локально → git push → pull на dev → (по явной команде) pull на prod
+- **Права:** никогда не оставлять `root:root`. См. `server-permissions.mdc`
+- После pull: сбросить `bitrix/cache`, `managed_cache`, `stack_cache`; `chown -R` владельцу сайта
+- Секреты и `upload/` в git **не** входят — на сервере остаются локальными
 
 ## Git
 
-Репозиторий: https://github.com/bziksv/miinox
-Не коммитить: `.settings.php`, `dbconn.php`, `license_key.php`, `.local/`, `upload/`
+Репозиторий: https://github.com/bziksv/miinox  
+Не коммитить: `.settings.php`, `dbconn.php`, `license_key.php`, `.local/`, `upload/`, `prays/price_metall.xlsx`
 
 ## Где искать код
 
