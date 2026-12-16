@@ -358,6 +358,12 @@ jQuery(document).ready(function($) {
     miinoxAddToCart($btn, qty);
     return false;
   });
+  $(document).on("click", ".mi-search-dropdown__cart", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    miinoxAddToCart($(this), 1);
+    return false;
+  });
   $(document).on("click", ".product-card__add", function() {
     var $btn = $(this);
     var $qty = $btn.closest(".product-card").find("[name='pieces']");
