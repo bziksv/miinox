@@ -1176,7 +1176,7 @@ jQuery(document).ready(function($) {
    * Умный поиск над таблицей: фильтр по названию / марке / размерам (все строки раздела).
    */
   (function initProductTableSmartSearch() {
-    var $table = $('#product-table');
+    var $table = $('#mi-product-table');
     var $wrap = $('[data-product-table-search]');
     if (!$table.length || !$wrap.length) {
       return;

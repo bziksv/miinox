@@ -46,6 +46,12 @@ $measureToUnit = [
     5 => 'pc',
 ];
 
+miinoxSortCatalogItems(
+    $arResult['ITEMS'],
+    (int)($arParams['IBLOCK_ID'] ?? 0),
+    (int)($arResult['ID'] ?? 0)
+);
+
 $itemIds = [];
 foreach ($arResult['ITEMS'] as $arItem) {
     $itemIds[] = (int)$arItem['ID'];
