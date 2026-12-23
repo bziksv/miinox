@@ -56,20 +56,40 @@ jQuery(document).ready(function($) {
       setUiHeaderHeightVar();
     }
   });
+  function persistCity(city) {
+    try {
+      localStorage.setItem('miCity', city);
+    } catch (e) {}
+    document.cookie = 'miCity=' + encodeURIComponent(city) + ';path=/;max-age=31536000;SameSite=Lax';
+  }
+
   function applyCity($item) {
-    $('.mi-select-city_field').text($.trim($item.text()));
+    var city = $.trim($item.text());
+    $('.mi-select-city_field').text(city);
     var phone = $item.data('phone');
     var tel = $item.data('tel');
     if (phone && tel) {
       $('.mi-head_phone-number').attr('href', 'tel:' + tel).text(phone);
     }
+    persistCity(city);
+    syncContactCity(city);
+  }
+
+  function syncContactCity(city) {
+    city = $.trim(city || $('.mi-select-city_field').first().text());
+    if (!city) return;
+    var $tabs = $('.mi-contact-section .mi-tab-names .tab');
+    if (!$tabs.length) return;
+    var $match = $tabs.filter(function() {
+      return $.trim($(this).text()).indexOf(city) !== -1;
+    }).first();
+    if ($match.length && !$match.hasClass('active')) {
+      $match.trigger('click');
+    }
   }
 
   $('.mi-modal-city_list-unstyled li').on('click', function() {
     applyCity($(this));
-    try {
-      localStorage.setItem('miCity', $.trim($(this).text()));
-    } catch (e) {}
     $('#citySelect').modal('hide');
   });
 
@@ -78,6 +98,10 @@ jQuery(document).ready(function($) {
     try {
       saved = localStorage.getItem('miCity');
     } catch (e) {}
+    if (!saved) {
+      var match = document.cookie.match(/(?:^|; )miCity=([^;]*)/);
+      if (match) saved = decodeURIComponent(match[1]);
+    }
     if (!saved) return;
     $('.mi-modal-city_list-unstyled li').each(function() {
       if ($.trim($(this).text()) === saved) applyCity($(this));
@@ -543,7 +567,7 @@ jQuery(document).ready(function($) {
     var number = $(this).find('option:selected').index();
 
     $(this).closest('.mi-tab-item').find('.mi-contact-section-desc').removeClass('mi-is-active').eq(number).addClass('mi-is-active');
-    $(this).closest('.container').find('.mi-contact_right-column .mi-contact-img.mi-is-visible img.mi-contact-section-desc').removeClass('mi-is-active').eq(number).addClass('mi-is-active');
+    $(this).closest('.container').find('.mi-contact_right-column .mi-contact-img.mi-is-visible .mi-contact-section-desc').removeClass('mi-is-active').eq(number).addClass('mi-is-active');
   });
 
   $(".mi-map-contact_box .js-select").on("change", function() {
@@ -1004,6 +1028,7 @@ jQuery(document).ready(function($) {
 
     $(this).closest('.tab-container').find('.mi-tab-item').eq($(this).index()).find('.js-select').trigger('change');
   });
+  syncContactCity();
   var heightTopHead = $('.ui-header').outerHeight() || 120;
   function updateStickyHeader() {
     // открытое мобильное меню — не трогаем sticky (иначе пляшет от scroll-lock / address bar)

@@ -93,17 +93,30 @@ $arSectionDeleteParams = array("CONFIRM" => GetMessage('CT_BCSL_ELEMENT_DELETE_C
                 </div>
             </div>
             <div class="mi-contact_right-column">
-                <div class="mi-contact-placeholder" aria-hidden="true">
-                    <div class="mi-contact-placeholder__mark">
-                        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
-                            <path d="M6 32l10-9 7 6 6-5 13 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                            <circle cx="17" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div class="mi-contact-placeholder__title">Фото на обновлении</div>
-                    <div class="mi-contact-placeholder__text">Скоро здесь появятся актуальные снимки филиала</div>
+                <? foreach ($arResult['SECTIONS'] as $key => $arSection):
+                $this->AddEditAction($arSection['ID'], $arSection['EDIT_LINK'], $strSectionEdit);
+                $this->AddDeleteAction($arSection['ID'], $arSection['DELETE_LINK'], $strSectionDelete, $arSectionDeleteParams);
+                ?>
+                <div class="mi-contact-img mi-tab-item <?if($key === $arResult['DEFAULT_CITY_KEY']):?>mi-is-visible<?endif;?>">
+                    <? foreach ($arSection['ITEMS'] as $k => $arItem): ?>
+                        <?if($arItem['PREVIEW_PICTURE']):?>
+                            <img class="mi-contact-section-desc <?if($arItem['IS']):?>mi-is-active<?endif;?>" data-src="<?=$arItem['PREVIEW_PICTURE']?>" width="1280" height="1152" alt="<?=htmlspecialcharsbx($arItem['NAME'])?>">
+                        <?else:?>
+                            <div class="mi-contact-placeholder mi-contact-section-desc <?if($arItem['IS']):?>mi-is-active<?endif;?>" aria-hidden="true">
+                                <div class="mi-contact-placeholder__mark">
+                                    <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M6 32l10-9 7 6 6-5 13 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                        <circle cx="17" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div class="mi-contact-placeholder__title">Фото на обновлении</div>
+                                <div class="mi-contact-placeholder__text">Скоро здесь появятся актуальные снимки филиала</div>
+                            </div>
+                        <?endif;?>
+                    <?endforeach;?>
                 </div>
+                <?endforeach;?>
             </div>
         </div>
     </div>

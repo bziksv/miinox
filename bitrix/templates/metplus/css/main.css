@@ -9271,8 +9271,27 @@ h3,
   margin-top: 4.7em;
 }
 
-.mi-contact-img img {
+.mi-contact-img img,
+.mi-contact_right-column img.mi-contact-section-desc {
+  display: block;
   max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 1152;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 12px;
+}
+
+.mi-contact-placeholder.mi-contact-section-desc {
+  display: none;
+  margin-top: 0;
+}
+
+.mi-contact-placeholder.mi-contact-section-desc.mi-is-active {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
 }
 
 .mi-contact-placeholder {

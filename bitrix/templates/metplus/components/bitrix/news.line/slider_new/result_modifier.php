@@ -60,5 +60,11 @@ foreach ($arResult['ITEMS'] as &$arItem) {
     }
 
     $arItem['SLIDER_LINK'] = trim((string)($arItem['PROPERTIES']['LINK']['VALUE'] ?? ''));
+    $desktopFile = (int)($arItem['PROPERTIES']['IMG_DESKTOP']['VALUE'] ?? 0);
+    $arItem['SLIDER_TITLE'] = trim((string)($arItem['PROPERTIES']['TITLE']['VALUE'] ?? ''));
+    $arItem['SLIDER_SUBTITLE'] = trim((string)($arItem['PROPERTIES']['SUBTITLE']['VALUE'] ?? ''));
+    $arItem['SLIDER_BUTTON'] = trim((string)($arItem['NAME'] ?? ''));
+    // Текст только у слайда с отдельной desktop-картинкой. Старые слайды на PREVIEW_PICTURE не трогаем.
+    $arItem['SLIDER_SHOW_COPY'] = $desktopFile > 0 && $arItem['SLIDER_TITLE'] !== '';
 }
 unset($arItem);

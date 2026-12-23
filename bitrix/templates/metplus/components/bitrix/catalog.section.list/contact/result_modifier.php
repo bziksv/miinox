@@ -5,9 +5,16 @@ $res = CIBlock::GetByID($arParams['IBLOCK_ID']);
 if($ar_res = $res->GetNext())
     $arResult['BLOCK'] = $ar_res;
 
+$cityName = 'Воронеж';
+if (!empty($_COOKIE['miCity'])) {
+    $cookieCity = trim(urldecode((string)$_COOKIE['miCity']));
+    if ($cookieCity === 'Москва' || $cookieCity === 'Воронеж') {
+        $cityName = $cookieCity;
+    }
+}
 $defaultCityKey = 0;
 foreach ($arResult['SECTIONS'] as $key => $section) {
-    if (mb_stripos((string)$section['NAME'], 'Воронеж') !== false) {
+    if (mb_stripos((string)$section['NAME'], $cityName) !== false) {
         $defaultCityKey = $key;
         break;
     }

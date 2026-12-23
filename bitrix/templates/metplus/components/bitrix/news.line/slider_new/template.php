@@ -46,7 +46,11 @@ if (empty($arResult['ITEMS'])) {
                 $mobileOrig = $mobile;
             }
             $link = $arItem['SLIDER_LINK'] ?? '';
-            $alt = htmlspecialcharsbx($arItem['NAME']);
+            $showCopy = !empty($arItem['SLIDER_SHOW_COPY']);
+            $title = (string)($arItem['SLIDER_TITLE'] ?? '');
+            $subtitle = (string)($arItem['SLIDER_SUBTITLE'] ?? '');
+            $button = (string)($arItem['SLIDER_BUTTON'] ?? '');
+            $alt = htmlspecialcharsbx($showCopy && $title !== '' ? $title : $arItem['NAME']);
 
             if ($desktop === '' && $desktopOrig === '') {
                 continue;
@@ -79,6 +83,20 @@ if (empty($arResult['ITEMS'])) {
                             decoding="async"
                         >
                     </picture>
+
+                    <?php if ($showCopy): ?>
+                    <span class="main-slide__copy">
+                        <span class="main-slide__copy-inner">
+                            <span class="main-slide__title"><?=htmlspecialcharsbx($title)?></span>
+                            <?php if ($subtitle !== ''): ?>
+                            <span class="main-slide__subtitle"><?=htmlspecialcharsbx($subtitle)?></span>
+                            <?php endif; ?>
+                            <?php if ($button !== '' && $link !== ''): ?>
+                            <span class="main-slide__open"><?=htmlspecialcharsbx($button)?></span>
+                            <?php endif; ?>
+                        </span>
+                    </span>
+                    <?php endif; ?>
 
                 <?php if ($link !== ''): ?>
                 </a>
