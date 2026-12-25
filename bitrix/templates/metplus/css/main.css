@@ -777,7 +777,7 @@ h3,
             flex-shrink: 0;
     /* скос уходит влево за layout-box — расширяем hit-area под tip */
     margin-left: -36px;
-    padding-left: 36px;
+    padding-left: 40px;
   }
 
   .mi-fixed-menu .mi-fixed-menu_catalog .mi-dropdown-content {
@@ -798,7 +798,7 @@ h3,
 /* Sticky: гамбургер справа от КАТАЛОГ; выше скошенной кнопки, иначе не кликается */
 .mi-fixed-menu .mi-fixed-menu_hamburger {
   display: block;
-  margin: 0 10px 0 1.75em;
+  margin: 0 10px 0 20px;
   padding: 12px 6px;
   -webkit-flex-shrink: 0;
       -ms-flex-negative: 0;
@@ -3429,6 +3429,11 @@ h3,
 
 .mi-tablet-hamburger .hamburger-inner, .mi-tablet-hamburger .hamburger-inner:after, .mi-tablet-hamburger .hamburger-inner:before {
   height: 4px;
+}
+
+.mi-tablet-hamburger.hamburger--spring .hamburger-inner {
+  top: 50%;
+  margin-top: -2px;
 }
 
 .mi-tablet-hamburger .hamburger--spring .hamburger-inner:before {

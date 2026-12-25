@@ -17,7 +17,7 @@
 
     <? $APPLICATION->ShowHead(); ?>
     <link href="<?=SITE_TEMPLATE_PATH?>/css/min.css?v=w1630b" rel="stylesheet" />
-    <link href="<?=SITE_TEMPLATE_PATH?>/css/main.css?v=mi-contact-same" rel="stylesheet" />
+    <link href="<?=SITE_TEMPLATE_PATH?>/css/main.css?v=mi-sticky-catalog-center4" rel="stylesheet" />
 
 </head>
 <body>
@@ -82,9 +82,9 @@
                             false
                         );?>
 
-                        <div class="hamburger mi-hamburger--spring mi-fixed-menu_hamburger">
-                            <div class="mi-hamburger-box">
-                                <div class="mi-hamburger-inner"></div>
+                        <div class="hamburger hamburger--spring mi-fixed-menu_hamburger">
+                            <div class="hamburger-box">
+                                <div class="hamburger-inner"></div>
                             </div>
                         </div>
 
@@ -141,9 +141,9 @@
                                 false
                             );?>
                         </div>
-                        <div class="hamburger mi-hamburger--spring mi-tablet-hamburger">
-                            <div class="mi-hamburger-box">
-                                <div class="mi-hamburger-inner"></div>
+                        <div class="hamburger hamburger--spring mi-tablet-hamburger">
+                            <div class="hamburger-box">
+                                <div class="hamburger-inner"></div>
                             </div>
                         </div>
                     </div>
