@@ -85,7 +85,7 @@ if (empty($arResult['ITEMS'])) {
                     </picture>
 
                     <?php if ($showCopy): ?>
-                    <span class="main-slide__copy">
+                    <span class="main-slide__copy" style="<?=htmlspecialcharsbx((string)($arItem['SLIDER_COPY_STYLE'] ?? ''))?>">
                         <span class="main-slide__copy-inner">
                             <span class="main-slide__title"><?=htmlspecialcharsbx($title)?></span>
                             <?php if ($subtitle !== ''): ?>

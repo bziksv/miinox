@@ -63,8 +63,14 @@ foreach ($arResult['ITEMS'] as &$arItem) {
     $desktopFile = (int)($arItem['PROPERTIES']['IMG_DESKTOP']['VALUE'] ?? 0);
     $arItem['SLIDER_TITLE'] = trim((string)($arItem['PROPERTIES']['TITLE']['VALUE'] ?? ''));
     $arItem['SLIDER_SUBTITLE'] = trim((string)($arItem['PROPERTIES']['SUBTITLE']['VALUE'] ?? ''));
-    $arItem['SLIDER_BUTTON'] = trim((string)($arItem['NAME'] ?? ''));
+    $arItem['SLIDER_BUTTON'] = trim((string)($arItem['PROPERTIES']['BUTTON_TEXT']['VALUE'] ?? ''));
     // Текст только у слайда с отдельной desktop-картинкой. Старые слайды на PREVIEW_PICTURE не трогаем.
     $arItem['SLIDER_SHOW_COPY'] = $desktopFile > 0 && $arItem['SLIDER_TITLE'] !== '';
+
+    $scales = ['s' => '0.8', 'm' => '1', 'l' => '1.2', 'xl' => '1.4'];
+    $titleSize = strtolower((string)($arItem['PROPERTIES']['TITLE_SIZE']['VALUE_XML_ID'] ?? ''));
+    $subtitleSize = strtolower((string)($arItem['PROPERTIES']['SUBTITLE_SIZE']['VALUE_XML_ID'] ?? ''));
+    $arItem['SLIDER_COPY_STYLE'] = '--slide-title-scale: ' . ($scales[$titleSize] ?? '1')
+        . '; --slide-subtitle-scale: ' . ($scales[$subtitleSize] ?? '1') . ';';
 }
 unset($arItem);

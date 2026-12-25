@@ -100,7 +100,7 @@
   margin: 0 0 12px;
   color: #fff;
   font-family: 'Golos Text', 'roboto', sans-serif;
-  font-size: 36px;
+  font-size: calc(36px * var(--slide-title-scale, 1));
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -113,7 +113,7 @@
   margin: 0 0 18px;
   color: #fff;
   font-family: 'Golos Text', 'roboto', sans-serif;
-  font-size: 15px;
+  font-size: calc(15px * var(--slide-subtitle-scale, 1));
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.04em;
@@ -138,11 +138,11 @@
 
 @media (max-width: 1199px) {
   .main-slide__title {
-    font-size: 28px;
+    font-size: calc(28px * var(--slide-title-scale, 1));
   }
 
   .main-slide__subtitle {
-    font-size: 13px;
+    font-size: calc(13px * var(--slide-subtitle-scale, 1));
     margin-bottom: 14px;
   }
 }
@@ -157,19 +157,19 @@
 @media (max-width: 767px) {
   .main-slide__copy-inner {
     max-width: 58%;
-    padding-bottom: 16px;
+    padding-bottom: 4px;
   }
 
   .main-slide__title {
     max-width: 100%;
     margin-bottom: 8px;
-    font-size: 18px;
+    font-size: calc(18px * min(var(--slide-title-scale, 1), 1.15));
   }
 
   .main-slide__subtitle {
     max-width: 100%;
     margin-bottom: 10px;
-    font-size: 11px;
+    font-size: calc(11px * min(var(--slide-subtitle-scale, 1), 1.15));
     letter-spacing: 0.02em;
   }
 
@@ -179,6 +179,17 @@
     padding: 0 14px;
     font-size: 12px;
     line-height: 32px;
+  }
+}
+
+/* На узких телефонах слайд ниже 160px — крупные размеры текста не помещаются */
+@media (max-width: 374px) {
+  .main-slide__title {
+    font-size: calc(18px * min(var(--slide-title-scale, 1), 1));
+  }
+
+  .main-slide__subtitle {
+    font-size: calc(11px * min(var(--slide-subtitle-scale, 1), 1));
   }
 }
 
